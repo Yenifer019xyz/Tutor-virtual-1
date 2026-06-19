@@ -1,0 +1,121 @@
+/* src/app/chat-tutor/chat-tutor.scss */
+
+// Importa estilos base si tienes un archivo global de variables o resets.
+// @import 'variables'; 
+
+.container {
+  margin-top: 1.5rem;
+  max-width: 800px; // Limita el ancho del chat para mejor legibilidad en pantallas grandes
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card {
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem; // Añade padding dentro de la tarjeta contenedora
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+// Estilos para los botones (asumiendo clases 'btn', 'btn-primary', 'btn-ghost' están definidas globalmente o necesitas definirlas aquí)
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border: none;
+}
+
+.btn-primary {
+  background-color: #0033ff; // Un color azul de ejemplo para el botón principal
+  color: white;
+  &:hover {
+    background-color: #0056b3;
+  }
+}
+
+.btn-ghost {
+  background: none;
+  color: #007bff;
+  border: 1px solid #0022ff;
+  &:hover {
+    background-color: #eef8ff;
+  }
+}
+
+// Área de mensajes dinámicos
+.messages-area {
+  flex: 1;
+  margin-top: 1rem;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+  // Estilo simple para la barra de desplazamiento si es necesario (webkits only)
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+  }
+}
+
+.message-list {
+  display: flex;
+  gap: 0.75rem;
+  flex-direction: column;
+}
+
+.message-wrapper {
+  display: flex;
+  // justify-content está manejado por ngStyle en el HTML, pero si quisieras usar clases CSS puras:
+  // &.user-message { justify-content: flex-end; }
+  // &.tutor-message { justify-content: flex-start; }
+}
+
+.message-card {
+  max-width: 70%;
+  padding: 0.75rem 1rem;
+  border-radius: 18px; // Bordes más redondeados para un look de chat moderno
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  // Estilos condicionales que coinciden con el ngStyle del HTML
+  &.user-bg {
+    background-color: #eeffee; // Fondo azul claro para el usuario
+    color: #333;
+  }
+  &.tutor-bg {
+    background-color: #fff; // Fondo blanco para el tutor
+    border: 1px solid #eee;
+    color: #333;
+  }
+}
+
+.timestamp {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 0.25rem;
+  text-align: right; // Generalmente los timestamps se alinean a la derecha dentro de la burbuja
+}
+
+// Área de Input
+.input-area {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: 20px; // Input redondeado
+  border: 1px solid #e6eef8;
+  font-size: 1rem;
+  &:focus {
+    outline: none;
+    border-color: #007bff;
+  }
+}

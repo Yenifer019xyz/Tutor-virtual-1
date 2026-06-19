@@ -1,0 +1,69 @@
+
+<app-navbar></app-navbar>
+<div class="register-container">
+
+  <div class="card">
+    <div class="logo">
+      <img src="assets/logo.png" alt="UNAMBA">
+    </div>
+
+    <h2>Registrar Administrador</h2>
+    <p class="sub">Complete el formulario para crear una nueva cuenta</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label>Apellidos y Nombres</label>
+        <input type="text" formControlName="nombres" placeholder="Ingrese su nombre completo">
+        <span class="error" *ngIf="registerForm.get('nombres')?.touched && registerForm.get('nombres')?.invalid">
+          * Campo obligatorio (mínimo 3 caracteres)
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label>Usuario</label>
+        <input type="text" formControlName="usuario" placeholder="Ingrese su usuario">
+        <span class="error" *ngIf="registerForm.get('usuario')?.touched && registerForm.get('usuario')?.invalid">
+          * Campo obligatorio (mínimo 4 caracteres)
+        </span>
+      </div>
+
+
+
+      <div class="form-group">
+        <label>Correo</label>
+        <input type="email" formControlName="correo" placeholder="correo@ejemplo.com">
+        <span class="error" *ngIf="registerForm.get('correo')?.touched && registerForm.get('correo')?.invalid">
+          * Ingrese un correo válido
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" formControlName="password">
+      </div>
+
+      <div class="form-group">
+        <label>Confirmar Contraseña</label>
+        <input type="password" formControlName="confirmPassword">
+        <span class="error"
+          *ngIf="registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched">
+          * Las contraseñas no coinciden
+        </span>
+      </div>
+
+      <button type="submit">Crear Cuenta</button>
+      <br>
+      <br>
+        <a class="login-texto-container">
+          <span>Ya tienes una cuenta?</span>
+        </a>
+        <a class="login-link-container"(click)="goLogin()" class="btn btn-primary"> Ingresa Aqui
+        </a>
+                  
+
+    </form>
+  </div>
+  
+
+</div>

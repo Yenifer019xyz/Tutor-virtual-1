@@ -1,0 +1,156 @@
+.dashboard-section {
+    margin-top: 1.5rem;
+}
+
+/* ❌ ELIMINAMOS los estilos antiguos de layout horizontal */
+/* .upload-area-wrapper { flex: 1; } */
+/* .document-list-wrapper { width: 420px; } */
+
+/* ✅ AÑADIMOS márgenes entre las secciones para el layout vertical */
+.upload-area-section {
+    margin-bottom: 1.5rem; 
+}
+
+.document-list-section {
+    margin-bottom: 1.5rem; 
+}
+
+
+.section-title {
+    margin-bottom: 0.75rem;
+    color: #333;
+}
+
+/* --- Área de Carga --- */
+.upload-card {
+    padding: 1rem;
+    background-color: #fafbfd; /* Fondo ligeramente gris para el área de arrastre */
+    border: 2px dashed #e0e6ed; /* Borde punteado como en la imagen */
+    text-align: center;
+}
+
+.drag-drop-area {
+    padding: 2rem 1rem;
+}
+
+.upload-icon-placeholder {
+    font-size: 2rem;
+    color: #052f83;
+}
+
+.upload-text {
+    color: #6b7a8a;
+    margin: 0.5rem 0 1rem 0;
+}
+
+.file-input-hidden {
+    display: none; /* Oculta el input de archivo nativo */
+}
+
+.upload-button {
+    /* Estilos del botón de selección */
+    background-color: #052f83;
+    color: white;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* --- Barra de Búsqueda --- */
+.search-bar-container {
+    margin-bottom: 1.5rem;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #e0e6ed;
+    box-sizing: border-box;
+}
+
+/* --- Lista de Documentos --- */
+.documents-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.document-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.doc-info-group {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.pdf-icon {
+    font-size: 1.5rem;
+    color: #ff4d4f; /* Color para simular el icono de PDF */
+}
+
+.doc-name {
+    font-weight: 600;
+}
+
+.doc-meta-data {
+    color: #6b7a8a;
+    font-size: 0.75rem;
+}
+
+.doc-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.2rem;
+}
+
+.btn-danger {
+    color: #ff4d4f; /* Rojo para el icono de borrar */
+}
+
+/* --- Estadísticas Inferiores --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+    /* Colores específicos para los iconos */
+    &.icon-upload { color: #052f83; }
+    &.icon-category { color: #28a745; }
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.stat-label {
+    margin: 0;
+    color: #6b7a8a;
+    font-size: 0.875rem;
+}

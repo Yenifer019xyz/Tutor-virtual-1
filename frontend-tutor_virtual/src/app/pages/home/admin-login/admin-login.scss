@@ -1,0 +1,97 @@
+/* Centra la tarjeta de login en la pantalla */
+.login-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+    padding: 1rem;
+}
+
+.login-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra suave */
+    width: 380px;
+    text-align: center;
+    padding: 2rem;
+}
+
+.subtitle {
+    color: #6b7a8a;
+    margin: 0 0 1rem 0;
+}
+
+/* --- Icono del Escudo --- */
+.shield-icon-container {
+    width: 60px;
+    height: 60px;
+    background-color: #e3f2fe; /* Azul claro */
+    border-radius: 50%;
+    margin: 0 auto 1rem auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Para simular el icono de escudo, puedes usar un icono de librería o un SVG */
+    /* Ejemplo de cómo estilizar si usas un SVG dentro del div: */
+    /* img { width: 30px; height: 30px; filter: invert(30%) sepia(90%) saturate(1400%) hue-rotate(195deg); } */
+}
+
+/* --- Campos de Formulario --- */
+.login-form {
+    margin-top: 1rem;
+}
+
+.app-input {
+    width: 100%;
+    padding: 0.6rem 1rem; /* Añade padding a los lados para texto */
+    border-radius: 8px;
+    border: 1px solid #e6eef8;
+    margin-bottom: 0.75rem;
+    box-sizing: border-box; /* Importante para que el padding no aumente el width */
+}
+
+/* --- Botón --- */
+.login-button {
+    width: 100%;
+    background-color: #052f83; /* Azul fuerte de la imagen */
+    color: white;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* --- Caja de Credenciales de Prueba --- */
+.credentials-box {
+    margin-top: 1.5rem;
+    background-color: #eaf2fd; /* Fondo azul muy claro */
+    border-radius: 8px;
+    padding: 0.75rem;
+    text-align: left;
+    font-size: 0.875rem;
+    line-height: 1.2;
+}
+
+.creds-title {
+    margin: 0 0 0.25rem 0;
+    font-weight: bold;
+    color: #4a4a4a;
+}
+
+.creds-info {
+    margin: 0;
+    color: #6b7a8a;
+}
+
+/* --- Enlace de Registro --- */
+.login-texto-container {
+    margin-top: 2rem;
+    font-size: 0.875rem;
+    color: #6b7a8a;
+}
+.login-link-container {
+      margin-top: 2rem;
+    font-size: 0.875rem;
+    color: #ff0000;
+}
+
+

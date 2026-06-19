@@ -1,0 +1,108 @@
+<app-navbar></app-navbar>
+
+<section class="container dashboard-section">
+
+  <!-- SUBIR -->
+  <div class="upload-area-section">
+    <h3 class="section-title">Subir Nuevos Documentos</h3>
+
+    <div class="card upload-card">
+      <div class="drag-drop-area">
+        <div class="upload-icon-placeholder">⬆️</div>
+        <p class="upload-text">Arrastra archivos PDF aquí o selecciona uno</p>
+
+        <input
+          type="file"
+          id="file-upload-input"
+          accept="application/pdf"
+          class="file-input-hidden"
+          (change)="onFile($event)"
+        />
+
+        <label for="file-upload-input" class="btn btn-primary upload-button">
+          Seleccionar archivo
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- LISTA -->
+  <div class="document-list-section">
+
+    <div class="search-bar-container">
+      <input
+        type="search"
+        placeholder="🔍 Buscar documentos..."
+        class="search-input"
+        [(ngModel)]="busqueda"
+        (input)="filtrar()"
+      />
+    </div>
+
+    <h3 class="section-title">
+      Documentos Subidos ({{ filesFiltrados.length }})
+    </h3>
+
+    <div class="documents-container">
+
+      <div class="card document-item" *ngFor="let f of filesFiltrados">
+
+        <div class="doc-info-group">
+          <div class="pdf-icon">📄</div>
+          <div>
+            <div class="doc-name">{{ f.name }}</div>
+            <small class="doc-meta-data">
+              {{ f.size }} • {{ f.category }} • {{ f.date }}
+            </small>
+          </div>
+        </div>
+
+        <div class="doc-actions">
+          <button class="btn btn-icon" (click)="verDocumento(f.id)">👁️</button>
+          <button class="btn btn-icon" (click)="descargarDocumento(f.id)">⬇️</button>
+          <button class="btn btn-icon btn-success" (click)="seleccionarArchivoActualizar(f.id)">🔄</button>
+          <button class="btn btn-icon btn-danger" (click)="eliminar(f.id)">🗑️</button>
+        </div>
+
+      </div>
+
+      <p *ngIf="filesFiltrados.length === 0" class="empty-text">
+        No hay documentos registrados
+      </p>
+
+    </div>
+  </div>
+
+  <!-- ESTADÍSTICAS -->
+  <div class="stats-grid">
+
+    <div class="card stat-card">
+      <div class="stat-icon">📄</div>
+      <div>
+        <p class="stat-value">{{ files.length }}</p>
+        <p class="stat-label">Total Documentos</p>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon">⬆️</div>
+      <div>
+        <p class="stat-value">{{ documentosSubidosHoy() }}</p>
+
+        <p class="stat-label">Subidos Hoy</p>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon">📁</div>
+      <div>
+        <p class="stat-value">{{ totalCategorias() }}</p>
+        <p class="stat-label">Categorías</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<app-footer></app-footer>
