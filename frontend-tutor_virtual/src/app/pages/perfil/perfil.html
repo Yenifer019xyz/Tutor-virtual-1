@@ -1,0 +1,156 @@
+<div class="uni-header">
+
+  <button class="back-dashboard-btn" (click)="volver()">
+  <svg xmlns="http://www.w3.org/2000/svg"
+       width="24"
+       height="24"
+       viewBox="0 0 24 24"
+       fill="none"
+       stroke="currentColor"
+       stroke-width="2.2"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+
+      <path d="M19 12H5"></path>
+      <path d="M12 19l-7-7 7-7"></path>
+
+  </svg>
+</button>
+
+  <img
+    src="assets/logo.png"
+    alt="UNAMBA"
+    class="uni-logo">
+
+</div>
+
+<header class="perfil-header">
+  <div class="perfil-header-text">
+    <h1>Mi perfil</h1>
+    <p>Administración de la cuenta</p>
+  </div>
+</header>
+
+<section class="container perfil-container" *ngIf="usuario; else sinUsuario">
+
+  <div class="perfil-card">
+
+    <!-- Banda azul superior con avatar -->
+<div class="perfil-banda">
+  <div class="avatar">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </svg>
+  </div>
+  <div class="perfil-banda-text">
+    <h2>{{ usuario.nombre_usuario || 'Administrador UNAMBA' }}</h2>
+    <span class="rol-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+      Administrador
+    </span>
+  </div>
+</div>
+
+    <!-- Cuerpo de datos -->
+    <div class="perfil-body">
+
+  <div class="field">
+    <label>
+      <svg class="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      Nombre Completo
+    </label>
+
+    <input
+      *ngIf="editando"
+      type="text"
+      class="field-input field-input-editable"
+      [(ngModel)]="nombreEditado"
+    />
+    <div class="field-value" *ngIf="!editando">{{ usuario.nombre_usuario || 'Administrador' }}</div>
+  </div>
+
+  <div class="field">
+    <label>
+      <svg class="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path></svg>
+      Nombre de Usuario
+    </label>
+    <div class="field-value">{{ usuario.email.split('@')[0] }}</div>
+    <small>El nombre de usuario no puede ser modificado</small>
+  </div>
+
+  <div class="field">
+    <label>
+      <svg class="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+      Correo Electrónico
+    </label>
+    <div class="field-value">{{ usuario.email }}</div>
+    <small>El correo electrónico no puede ser modificado</small>
+  </div>
+
+  <div class="field" *ngIf="usuario.id">
+    <label>
+      <svg class="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      ID de Usuario
+    </label>
+    <div class="field-value field-value-mono">{{ usuario.id }}</div>
+  </div>
+
+  <div class="field">
+    <label>
+      <svg class="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      Fecha de Registro
+    </label>
+    <div class="field-value">{{ fechaSesion() }}</div>
+  </div>
+
+  <div class="btn-row" *ngIf="!editando">
+    <button class="btn btn-primary" (click)="activarEdicion()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+      Editar Perfil
+    </button>
+  </div>
+
+  <div class="btn-row" *ngIf="editando">
+    <button class="btn btn-primary" (click)="guardarEdicion()">Guardar cambios</button>
+    <button class="btn btn-outline" (click)="cancelarEdicion()">Cancelar</button>
+  </div>
+
+  <div class="seguridad-divider"></div>
+
+  <button
+    class="btn btn-outline btn-full"
+    [disabled]="enviandoRecuperacion"
+    (click)="solicitarCambioPassword()"
+  >
+    {{ enviandoRecuperacion ? 'Enviando...' : 'Cambiar contraseña' }}
+  </button>
+
+</div>
+</div>
+
+<div class="info-box">
+<div class="info-box-title">
+  <svg class="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+  Información de la Cuenta
+</div>
+<ul>
+  <li>Tienes acceso completo al panel de administrador</li>
+  <li>Puedes subir, descargar y gestionar documentos PDF</li>
+  <li>Tu información está protegida y encriptada</li>
+</ul>
+</div>
+
+</section>
+
+<ng-template #sinUsuario>
+  <section class="container perfil-container">
+    <div class="empty-state">
+      <span class="empty-icon">⚠️</span>
+      <p>No se encontraron datos de sesión</p>
+      <small>Vuelve a iniciar sesión para ver tu perfil.</small>
+    </div>
+  </section>
+</ng-template>

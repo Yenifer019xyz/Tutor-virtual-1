@@ -1,0 +1,819 @@
+@use 'sass:color';
+
+// ── Variables ──────────────────────────────────────────────────
+$primary:    #052f83;
+$primary-lt: #e8edf8;
+$success:    #28a745;
+$warning:    #e67e22;
+$danger:     #dc3545;
+$gray-100:   #f8f9fa;
+$gray-200:   #e9ecef;
+$gray-500:   #6b7a8a;
+$text-dark:  #1a2236;
+$radius:     10px;
+$shadow:     0 2px 8px rgba(0,0,0,.08);
+
+// ── Layout ─────────────────────────────────────────────────────
+.historial-section {
+  margin-top: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+// ── Cabecera ────────────────────────────────────────────────────
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: $text-dark;
+  margin: 0 0 .2rem;
+}
+
+.page-subtitle {
+  font-size: .85rem;
+  color: $gray-500;
+  margin: 0;
+}
+
+// ── Tabs ────────────────────────────────────────────────────────
+.tabs-nav {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  border-bottom: 2px solid $gray-200;
+  margin-bottom: 1.5rem;
+  padding-bottom: .5rem;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding:14px 22px;
+  font-size:1.08rem;
+  color: #64748b;
+  cursor: pointer;
+  position: relative;
+  font-weight:600;
+}
+
+
+.tab-btn.active {
+  color: #0b3994;
+  font-weight: 600;
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: #0b3994;
+  border-radius: 3px 3px 0 0;
+}
+
+/* Grid del Dashboard */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem;
+}
+
+.chart-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  padding: 1.75rem;
+  box-sizing: border-box;
+}
+
+.chart-title {
+  margin: 0;
+  color: #1e293b;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.chart-sub {
+  margin: 4px 0 1.5rem 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.canvas-container {
+  position: relative;
+  width: 100%;
+  height: 320px;
+}
+
+/* Ajustes responsivos */
+@media (max-width: 992px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #64748b;
+}
+
+// ── Spinner ─────────────────────────────────────────────────────
+.loading-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem;
+  color: $gray-500;
+}
+
+.spinner {
+  width: 36px; height: 36px;
+  border: 4px solid $gray-200;
+  border-top-color: $primary;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  margin-bottom: .75rem;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+// ── Buscador ────────────────────────────────────────────────────
+.search-row {
+  display: flex;
+  gap: .75rem;
+  margin-bottom: .75rem;
+  align-items: center;
+}
+
+.search-wrapper {
+  flex: 1;
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: .9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: .6rem .9rem .6rem 2.4rem;
+  border: 1px solid $gray-200;
+  border-radius: $radius;
+  font-size: .9rem;
+  box-sizing: border-box;
+  transition: border-color .2s;
+
+  &:focus { outline: none; border-color: $primary; }
+}
+
+.search-btn {
+  white-space: nowrap;
+  background: $primary;
+  color: #fff;
+  border: none;
+  border-radius: $radius;
+  padding: .6rem 1.2rem;
+  cursor: pointer;
+  font-size: .9rem;
+
+  &:hover { background: color.adjust($primary, $lightness: -8%); }
+}
+
+.result-count {
+  font-size: 0.95rem;
+  color: $gray-500;
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.clear-search {
+  cursor: pointer;
+  color: $danger;
+  font-weight: 600;
+  &:hover { text-decoration: underline; }
+}
+
+// ── Lista de consultas ──────────────────────────────────────────
+.consultas-list {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.consulta-card {
+  background: #fff;
+  border: 1px solid $gray-200;
+  border-radius: $radius;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  box-shadow: $shadow;
+  transition: border-color .2s, box-shadow .2s;
+
+  &:hover { border-color: $primary; box-shadow: 0 4px 12px rgba($primary,.12); }
+
+  &.no-respondida { border-left: 4px solid $warning; }
+  &.expandida      { border-color: $primary; }
+}
+
+.consulta-header {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-bottom: .5rem;
+}
+
+.consulta-meta {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 1;
+}
+
+.badge {
+  font-size:0.95rem;
+    padding:8px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  &--ok   { background: color.adjust($success, $lightness: 50%); color: color.adjust($success, $lightness: -10%); }
+  &--warn { background: color.adjust($warning, $lightness: 40%); color: color.adjust($warning, $lightness: -10%); }
+}
+
+/* Estado: Respondida (Verde Institucional) */
+.badge--ok {
+  background-color: #e6f7ed; /* Fondo verde pastel */
+  color: #00875a;            /* Texto verde oscuro */
+}
+
+/* Estado: Sin respuesta (Amarillo/Naranja de advertencia) */
+.badge--warn {
+  background-color: #fef3c7; /* Fondo amarillo/crema */
+  color: #b45309;            /* Texto naranja/ocre oscuro */
+}
+
+/* Contenedor del Trámite Relacionado (Archivo PDF) */
+.meta-tramite {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f8fafc; /* Fondo gris claro neutral */
+  border: 1px solid #e2e8f0;  /* Borde fino */
+  padding: 6px 16px;
+  font-size: 0.95rem;
+  color: #475569;            /* Texto gris azulado */
+  border-radius: 12px;       /* Esquinas suavizadas según captura */
+}
+
+/* Icono naranja del documento */
+.file-icon {
+  color: #ea580c;            /* Color naranja del PDF */
+  flex-shrink: 0;
+}
+.meta-usuario {
+  font-size: .8rem;
+  color: $gray-500;
+}
+
+.consulta-datetime {
+  display: flex;
+  gap: .75rem;
+  font-size:0.95rem;
+  color: $gray-500;
+}
+
+.btn-delete {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: .6;
+  padding: .2rem;
+  transition: opacity .2s;
+
+  &:hover { opacity: 1; }
+}
+
+.consulta-pregunta{
+    margin:0 0 .5rem;
+    font-size:1.15rem;
+    font-weight:600;
+    color:#1e293b;
+    line-height:1.6;
+}
+.consulta-respuesta {
+  background: $gray-100;
+  border-radius: 8px;
+  padding: .75rem 1rem;
+  margin-top: .5rem;
+  font-size: 1rem;
+  color: $text-dark;
+  animation: fadeIn .2s ease;
+  line-height:1.7;
+  p { margin: .35rem 0 0; }
+
+  &.respuesta-fallida {
+    background: color.adjust($warning, $lightness: 42%);
+    border-left: 3px solid $warning;
+  }
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+.expand-hint {
+  display: block;
+  font-size: .78rem;
+  color: $primary;
+  margin-top: .4rem;
+  text-align: right;
+}
+
+// ── Estadísticas ────────────────────────────────────────────────
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $text-dark;
+  margin: 0;
+}
+
+.total-badge {
+  background: $primary-lt;
+  color: $primary;
+  border-radius: 20px;
+  padding: .25rem .85rem;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+}
+
+.stat-row {
+  display: flex;
+  gap: .9rem;
+  align-items: flex-start;
+}
+
+.stat-rank {
+  font-size: .85rem;
+  font-weight: 700;
+  color: $gray-500;
+  min-width: 2rem;
+  padding-top: .15rem;
+}
+
+.stat-info { flex: 1; }
+
+.stat-name-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: .3rem;
+}
+
+.stat-name {
+  font-size:1.05rem;
+  font-weight: 600;
+  color: $text-dark;
+}
+
+.stat-count {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: $primary;
+}
+
+.progress-bar-bg {
+  height: 8px;
+  background: $gray-200;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: .25rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, $primary, color.adjust($primary, $lightness: 20%));
+  border-radius: 4px;
+  transition: width .5s ease;
+}
+
+.stat-pct {
+  font-size:0.95rem;
+  color: $gray-500;
+}
+
+// ── Reporte por período ─────────────────────────────────────────
+.periodo-selector {
+  display: flex;
+  gap: .5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.periodo-btn {
+  background: $gray-100;
+  border: 1px solid $gray-200;
+  border-radius: 20px;
+  padding:10px 22px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all .2s;
+  color: $gray-500;
+
+  &:hover { border-color: $primary; color: $primary; }
+  &.active { background: $primary; color: #fff; border-color: $primary; }
+}
+
+.reporte-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+
+  @media (max-width: 640px) { grid-template-columns: repeat(2, 1fr); }
+}
+
+.reporte-card {
+  border-radius: $radius;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: $shadow;
+
+  &--total { background: $primary;                                                           color: #fff; }
+  &--ok    { background: color.adjust($success, $lightness: 50%); color: color.adjust($success, $lightness: -15%); }
+  &--warn  { background: color.adjust($warning, $lightness: 40%); color: color.adjust($warning, $lightness: -15%); }
+  &--pct   { background: $primary-lt;                                                        color: $primary; }
+}
+
+.rc-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 .25rem;
+}
+
+.rc-label {
+  font-size: 1rem;
+  margin: 0;
+  opacity: .85;
+}
+
+// ── Gráfico de barras ───────────────────────────────────────────
+.chart-section {
+  background: #fff;
+  border: 1px solid $gray-200;
+  border-radius: $radius;
+  padding: 1.25rem;
+  box-shadow: $shadow;
+}
+
+.chart-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: $text-dark;
+  margin: 0 0 1.25rem;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: .6rem;
+  height: 140px;
+}
+
+.bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+  height: 100%;
+}
+
+.bar-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+}
+
+.bar-count {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $primary;
+  margin-bottom: .2rem;
+}
+
+.bar {
+  width: 100%;
+  background: linear-gradient(180deg, color.adjust($primary, $lightness: 10%), $primary);
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+  transition: height .4s ease;
+}
+
+.bar-label {
+  font-size: 0.95rem;
+  color: $gray-500;
+  text-align: center;
+}
+
+// ── Alerta no respondidas ───────────────────────────────────────
+.alert-banner {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  background: color.adjust($warning, $lightness: 40%);
+  border: 1px solid color.adjust($warning, $lightness: 20%);
+  border-left: 4px solid $warning;
+  border-radius: $radius;
+  padding: .9rem 1.1rem;
+  margin-bottom: 1.25rem;
+  font-size: .9rem;
+
+  p { margin: 0; color: color.adjust($warning, $lightness: -15%); }
+  span { font-size: 1.2rem; }
+}
+
+// ── Empty state ─────────────────────────────────────────────────
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: $gray-500;
+
+  .empty-icon { font-size: 3rem; display: block; margin-bottom: .75rem; }
+  p  { margin: 0; font-size: 1rem; }
+  small { font-size: .85rem; }
+}
+.analytics-wrapper {
+  padding: 1rem 2rem;
+  background-color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.tabs-navigation {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1px;
+}
+
+/* Cabecera blanca superior para el Logo */
+.uni-header {
+  background-color: #ffffff;
+  padding: 12px 40px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.uni-logo {
+  height: 65px;
+  object-fit: contain;
+}
+
+/* Banda Azul del Módulo */
+.module-blue-bar {
+  background-color: #0b3994; /* El azul marino exacto de la UNAMBA */
+  color: #ffffff;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.bar-content {
+  display: flex;
+  align-items: center;
+  gap: 24px; /* Espaciado entre la flecha y los títulos */
+  width: 100%;
+}
+
+/* Botón de regreso (Flecha) */
+.back-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.back-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Sección de textos de la barra */
+.module-titles {
+  display: flex;
+  flex-direction: column;
+
+}
+
+.title-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.history-main-icon {
+  width: 28px;
+  height: 28px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.module-titles h1 {
+  margin: 0;
+  font-size: 1.65rem;      /* Igual que admin-navbar */
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #ffffff;
+}
+.module-titles p {
+   margin: 4px 0 0 0;       /* Igual que admin-navbar */
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #cbd5e1;
+  opacity: 0.9;
+  line-height: 1.3;
+}
+
+/* Contenedor del contenido inferior */
+.historial-section {
+   max-width: 1300px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+.consulta-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* Contenedor de bloque de fecha y hora */
+.consulta-datetime {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #64748b; /* Gris intermedio del prototipo */
+  font-size: 0.9rem;
+}
+
+/* Alineación interna del texto con su ícono */
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Íconos lineales grises */
+.datetime-icon {
+  color: #94a3b8; /* Gris suave exacto */
+}
+
+/* Botón de eliminar (Tacho de basura) */
+.btn-delete {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+  color: #ef4444; /* Rojo de advertencia sutil al hacer hover */
+  background-color: #fee2e2;
+}
+
+/* Pista de expansión inferior */
+.expand-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: #0b3994;
+  cursor: pointer;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+/* Diseño del estado vacío */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  color: #64748b;
+  text-align: center;
+}
+
+.empty-svg {
+  color: #cbd5e1;
+  margin-bottom: 12px;
+}
+
+/* Contenedor de separación inferior */
+.card-footer-separator {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9; /* Línea divisoria gris tenue */
+  display: flex;
+  justify-content: flex-end;     /* Alinea el botón "Ver respuesta" a la derecha */
+  width: 100%;
+}
+
+/* Enlace/Botón interactivo del Hint */
+.expand-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;                      /* Espacio entre la flecha SVG y el texto */
+  font-size: 0.9rem;
+  color: #0b3994;                /* Color azul de la universidad */
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.expand-hint:hover {
+  opacity: 0.8;                  /* Efecto visual sutil al pasar el cursor */
+}
+
+/* Cabecera blanca superior alineada */
+.uni-header {
+  background-color: #ffffff;
+  padding: 12px 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Espacio exacto entre la flecha y el logo */
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Botón de la flecha de regreso en la zona blanca */
+.back-dashboard-btn {
+  background: transparent;
+  border: none;
+  color: #1e293b; /* Color gris oscuro/negro idéntico al de la captura */
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+/* Efecto hover suave para el botón */
+.back-dashboard-btn:hover {
+  background-color: #f1f5f9;
+}
+
+.uni-logo {
+  height: 65px;
+  object-fit: contain;
+}

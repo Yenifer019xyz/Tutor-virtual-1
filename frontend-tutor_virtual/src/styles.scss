@@ -1,1 +1,70 @@
 /* You can add global styles to this file, and also import other style files */
+/* Estilos globales de la aplicación */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* Base estándar del navegador: 16px = 1rem.
+     No se sobreescribe para que todos los tamaños en rem
+     de los componentes se vean en su tamaño real esperado. */
+  font-size: 16px;
+}
+
+html, body, app-root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+  color: #243b53;
+}
+
+:root {
+  --primary: #052f83;
+  --primary-dark: #031f5c;
+  --muted: #f4f7fb;
+  --card-bg: #ffffff;
+  --accent: #06a77d;
+}
+
+/* Utilidades compartidas */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(28, 41, 66, 0.06);
+  padding: 1.25rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .6rem 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 6px 12px rgba(5, 47, 131, 0.18);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid rgba(5, 47, 131, 0.18);
+}

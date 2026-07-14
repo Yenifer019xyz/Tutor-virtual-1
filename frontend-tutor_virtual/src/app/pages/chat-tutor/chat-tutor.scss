@@ -1,121 +1,348 @@
-/* src/app/chat-tutor/chat-tutor.scss */
-
-// Importa estilos base si tienes un archivo global de variables o resets.
-// @import 'variables'; 
-
-.container {
-  margin-top: 1.5rem;
-  max-width: 800px; // Limita el ancho del chat para mejor legibilidad en pantallas grandes
-  margin-left: auto;
-  margin-right: auto;
+// ==========================================
+// HEADER DEL CHAT (Sticky)
+// ==========================================
+.chat-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(135deg, #052f83 0%, #041f5c 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.card {
-  min-height: auto;
+.chat-header-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.chat-header-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bot-avatar-header {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    color: white;
+  }
+}
+
+.chat-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.chat-status {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0.25rem 0 0 0;
+}
+
+
+
+// ==========================================
+// CONTENEDOR PRINCIPAL DEL CHAT
+// ==========================================
+.chat-container {
+  max-width: 800px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  padding: 1.5rem; // Añade padding dentro de la tarjeta contenedora
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  background-color: #fff;
+  height: calc(100vh - 200px); // Ajusta según tu navbar/footer
+  background: #f9fafb;
 }
 
-// Estilos para los botones (asumiendo clases 'btn', 'btn-primary', 'btn-ghost' están definidas globalmente o necesitas definirlas aquí)
-.btn {
-  padding: 0.5rem 1rem;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  border: none;
-}
-
-.btn-primary {
-  background-color: #0033ff; // Un color azul de ejemplo para el botón principal
-  color: white;
-  &:hover {
-    background-color: #0056b3;
-  }
-}
-
-.btn-ghost {
-  background: none;
-  color: #007bff;
-  border: 1px solid #0022ff;
-  &:hover {
-    background-color: #eef8ff;
-  }
-}
-
-// Área de mensajes dinámicos
+// ==========================================
+// ÁREA DE MENSAJES
+// ==========================================
 .messages-area {
   flex: 1;
-  margin-top: 1rem;
   overflow-y: auto;
-  padding-right: 0.5rem;
-  // Estilo simple para la barra de desplazamiento si es necesario (webkits only)
+  padding: 1.5rem;
+  
   &::-webkit-scrollbar {
     width: 8px;
   }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  
   &::-webkit-scrollbar-thumb {
-    background-color: #ccc;
+    background: #cbd5e1;
     border-radius: 4px;
+    
+    &:hover {
+      background: #94a3b8;
+    }
   }
 }
 
-.message-list {
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// ==========================================
+// MENSAJES
+// ==========================================
+.message-item {
   display: flex;
   gap: 0.75rem;
-  flex-direction: column;
-}
 
-.message-wrapper {
-  display: flex;
-  // justify-content está manejado por ngStyle en el HTML, pero si quisieras usar clases CSS puras:
-  // &.user-message { justify-content: flex-end; }
-  // &.tutor-message { justify-content: flex-start; }
-}
-
-.message-card {
-  max-width: 70%;
-  padding: 0.75rem 1rem;
-  border-radius: 18px; // Bordes más redondeados para un look de chat moderno
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-
-  // Estilos condicionales que coinciden con el ngStyle del HTML
-  &.user-bg {
-    background-color: #eeffee; // Fondo azul claro para el usuario
-    color: #333;
+  &.user-message {
+    flex-direction: row-reverse;
   }
-  &.tutor-bg {
-    background-color: #fff; // Fondo blanco para el tutor
-    border: 1px solid #eee;
-    color: #333;
+
+  &.bot-message {
+    flex-direction: row;
   }
 }
 
-.timestamp {
-  font-size: 0.75rem;
-  color: #888;
-  margin-top: 0.25rem;
-  text-align: right; // Generalmente los timestamps se alinean a la derecha dentro de la burbuja
-}
-
-// Área de Input
-.input-area {
-  margin-top: 1rem;
+// Avatares
+.message-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   display: flex;
-  gap: 0.5rem;
   align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &.bot-avatar {
+    background: #052f83;
+    color: white;
+  }
+
+  &.user-avatar {
+    background: #031747;
+    color: white;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
 }
 
-input[type="text"] {
+// Contenedor del mensaje
+.message-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  max-width: 70%;
+
+  @media (max-width: 640px) {
+    max-width: 85%;
+  }
+
+  .message-item.user-message & {
+    align-items: flex-end;
+  }
+
+  .message-item.bot-message & {
+    align-items: flex-start;
+  }
+}
+
+// Burbujas de mensaje
+.message-bubble {
+  padding: 0.875rem 1rem;
+  border-radius: 1.25rem;
+  word-wrap: break-word;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  &.bot-bubble {
+    background: white;
+    color: #1f2937;
+    border-bottom-left-radius: 4px;
+  }
+
+  &.user-bubble {
+    background: #052f83;
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  ul, ol {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+  }
+
+  li {
+    margin: 0.25rem 0;
+  }
+}
+
+// Timestamp
+.message-timestamp {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin: 0.375rem 0.5rem 0 0.5rem;
+}
+
+// ==========================================
+// INDICADOR DE ESCRITURA (Typing)
+// ==========================================
+.typing-indicator {
+  display: flex;
+  gap: 0.375rem;
+  padding: 0.25rem 0;
+
+  span {
+    width: 8px;
+    height: 8px;
+    background: #9ca3af;
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  }
+}
+
+@keyframes typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}
+
+// ==========================================
+// ÁREA DE INPUT (Fixed Bottom)
+// ==========================================
+.input-area {
+  background: white;
+  border-top: 1px solid #e5e7eb;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.input-container {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.chat-input {
   flex: 1;
-  padding: 0.75rem;
-  border-radius: 20px; // Input redondeado
-  border: 1px solid #e6eef8;
+  padding: 0.875rem 1rem;
+  border-radius: 1.25rem;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
   font-size: 1rem;
+  resize: none;
+  max-height: 120px;
+  font-family: inherit;
+  transition: all 0.2s;
+
   &:focus {
     outline: none;
-    border-color: #007bff;
+    border-color: #052f83;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(5, 47, 131, 0.1);
+  }
+
+  &::placeholder {
+    color: #9ca3af;
+  }
+}
+
+.btn-send {
+  width: 48px;
+  height: 48px;
+  background: #052f83;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+
+  &:hover:not(:disabled) {
+    background: #041f5c;
+    transform: scale(1.05);
+  }
+
+  &:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+    transform: scale(1);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.btn-download-conversation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: #052f83;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(5, 47, 131, 0.2);
+
+  &:hover:not(:disabled) {
+    background: #041f5c;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(5, 47, 131, 0.3);
+  }
+
+  &:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
   }
 }

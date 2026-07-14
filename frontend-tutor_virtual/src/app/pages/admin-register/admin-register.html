@@ -1,4 +1,3 @@
-
 <app-navbar></app-navbar>
 <div class="register-container">
 
@@ -10,60 +9,63 @@
     <h2>Registrar Administrador</h2>
     <p class="sub">Complete el formulario para crear una nueva cuenta</p>
 
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" autocomplete="off">
 
       <div class="form-group">
-        <label>Apellidos y Nombres</label>
-        <input type="text" formControlName="nombres" placeholder="Ingrese su nombre completo">
+        <label style="font-weight: bold;">Apellidos y Nombres</label>
+        <input type="text" formControlName="nombres" placeholder="Ingrese su nombre completo" autocomplete="new-password">
         <span class="error" *ngIf="registerForm.get('nombres')?.touched && registerForm.get('nombres')?.invalid">
           * Campo obligatorio (mínimo 3 caracteres)
         </span>
       </div>
 
       <div class="form-group">
-        <label>Usuario</label>
-        <input type="text" formControlName="usuario" placeholder="Ingrese su usuario">
+        <label style="font-weight: bold;">Usuario</label>
+        <input type="text" formControlName="usuario" placeholder="Ingrese su usuario" autocomplete="new-password">
         <span class="error" *ngIf="registerForm.get('usuario')?.touched && registerForm.get('usuario')?.invalid">
           * Campo obligatorio (mínimo 4 caracteres)
         </span>
       </div>
 
-
-
       <div class="form-group">
-        <label>Correo</label>
-        <input type="email" formControlName="correo" placeholder="correo@ejemplo.com">
+        <label style="font-weight: bold;">Correo electronico</label>
+        <input type="email" formControlName="correo" placeholder="correo@unamba.edu.pe" autocomplete="new-password">
         <span class="error" *ngIf="registerForm.get('correo')?.touched && registerForm.get('correo')?.invalid">
           * Ingrese un correo válido
         </span>
       </div>
 
       <div class="form-group">
-        <label>Contraseña</label>
-        <input type="password" formControlName="password">
+        <label style="font-weight: bold;">Contraseña</label>
+        <input type="password" formControlName="password" placeholder="Cree una contraseña" autocomplete="new-password">
       </div>
 
       <div class="form-group">
-        <label>Confirmar Contraseña</label>
-        <input type="password" formControlName="confirmPassword">
+        <label style="font-weight: bold;">Confirmar Contraseña</label>
+        <input type="password" formControlName="confirmPassword" placeholder="Ingrese nuevamente la contraseña" autocomplete="new-password">
         <span class="error"
           *ngIf="registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched">
           * Las contraseñas no coinciden
         </span>
       </div>
 
+      <div class="form-group">
+        <label style="font-weight: bold;">Código de Registro</label>
+        <input type="text" formControlName="codigoRegistro" placeholder="Código proporcionado por la institución" autocomplete="new-password">
+        <span class="error" *ngIf="registerForm.get('codigoRegistro')?.touched && registerForm.get('codigoRegistro')?.invalid">
+          * Campo obligatorio
+        </span>
+      </div>
+
       <button type="submit">Crear Cuenta</button>
       <br>
       <br>
-        <a class="login-texto-container">
-          <span>Ya tienes una cuenta?</span>
-        </a>
-        <a class="login-link-container"(click)="goLogin()" class="btn btn-primary"> Ingresa Aqui
-        </a>
-                  
+      <a class="login-texto-container">
+        <span>Ya tienes una cuenta?</span>
+      </a>
+      <a class="login-link-container" (click)="goLogin()" class="btn btn-primary"> Ingresa Aquí</a>
 
     </form>
   </div>
-  
 
 </div>

@@ -29,8 +29,10 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String path = request.getServletPath();
 
-        // 🔴 NO FILTRAR LOGIN
-        if (path.equals("/api/usuarios/login")) {
+        // 🔴 NO FILTRAR LOGIN, REGISTRO NI RECUPERACIÓN DE CONTRASEÑA
+        if (path.equals("/api/usuarios/login")
+                || path.equals("/api/usuarios/forgot-password")
+                || path.equals("/api/usuarios/reset-password")) {
             filterChain.doFilter(request, response);
             return;
         }

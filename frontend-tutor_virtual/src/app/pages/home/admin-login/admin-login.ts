@@ -24,7 +24,7 @@ export class AdminLogin implements OnInit {
 
   ngOnInit() {
     this.loginForm = this.fb.group({
-      username: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
       password: ['', Validators.required]
     });
   }
@@ -33,11 +33,15 @@ export class AdminLogin implements OnInit {
     this.router.navigate(['/admin-register']);
   }
 
+  goForgotPassword() {
+    this.router.navigate(['/forgot-password']);
+  }
+
   onLogin() {
     if (this.loginForm.invalid) return;
 
     const loginData = {
-      nombreUsuario: this.loginForm.value.username,
+      email: this.loginForm.value.email,
       contraseña: this.loginForm.value.password
     };
 
@@ -47,6 +51,11 @@ export class AdminLogin implements OnInit {
 
         // ✅ Guardar token
         this.authService.saveToken(response.token);
+
+        // ✅ NUEVO: guardar datos del usuario para Mi Perfil
+        if (response.usuario) {
+          this.authService.saveUser(response.usuario);
+        }
 
         // ✅ Redirigir al dashboard
         this.router.navigate(['/admin-dashboard']);

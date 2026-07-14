@@ -14,7 +14,11 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/usuarios/login","/api/usuarios/register")
+                .requestMatchers("/api/usuarios/login",
+                "/api/usuarios/register",
+                "/api/usuarios/forgot-password",
+                "/api/usuarios/reset-password",
+                "/api/chat/**")
                 .permitAll()
                 .anyRequest().permitAll() // 👈 IMPORTANTE POR AHORA
             )

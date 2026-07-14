@@ -7,6 +7,7 @@ public class RegistroRequestDTO {
     private String correo;
     private String contraseña;
     private String confirmarContraseña;
+    private String codigoRegistro;
 
     public String getApellidosNombres() { return apellidosNombres; }
     public void setApellidosNombres(String apellidosNombres) {
@@ -31,5 +32,12 @@ public class RegistroRequestDTO {
     }
     public void setConfirmarContraseña(String confirmarContraseña) {
         this.confirmarContraseña = confirmarContraseña;
+    }
+
+    public String getCodigoRegistro() {
+        return codigoRegistro;
+    }
+    public void setCodigoRegistro(String codigoRegistro) {
+        this.codigoRegistro = codigoRegistro;
     }
 }

@@ -1,0 +1,342 @@
+@use 'sass:color';
+
+$primary:     #052f83;
+$primary-lt:  #e8edf8;
+$blue-info:   #ebf3ff;
+$blue-info-border: #c7ddf9;
+$danger:      #dc3545;
+$danger-lt:   #fdecea;
+$gray-100:    #f8f9fa;
+$gray-200:    #e9ecef;
+$gray-500:    #6b7a8a;
+$text-dark:   #1a2236;
+$radius:      10px;
+$shadow:      0 2px 8px rgba(0,0,0,.06);
+
+:host {
+  display: block;
+  background: $gray-100;
+  min-height: 200vh;
+}
+
+// ── Cabecera azul ──────────────────────────────────────────────
+.cat-header {
+  background: $primary;
+  color: #fff;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.uni-header {
+  background: #fff;
+  border-bottom: 1px solid $gray-200;
+  padding: 12px 40px;
+  display: flex;
+  align-items: center;
+}
+
+.uni-logo {
+  height: 65px;
+  object-fit: contain;
+}
+
+.cat-header-text {
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 .25rem;
+  }
+  p {
+    font-size: .85rem;
+    margin: 0;
+    opacity: .85;
+  }
+}
+
+.btn-volver {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.4);
+  color: #fff;
+  padding: .5rem 1.1rem;
+  border-radius: 8px;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: background .2s;
+
+  &:hover { background: rgba(255,255,255,.12); }
+}
+
+// ── Contenedor ──────────────────────────────────────────────────
+.cat-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.75rem 1rem 2.5rem;
+}
+
+// ── Banner de error ────────────────────────────────────────────
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  background: $danger-lt;
+  border: 1px solid lighten($danger, 30%);
+  border-radius: $radius;
+  padding: .85rem 1.1rem;
+  margin-bottom: 1.25rem;
+  color: $danger;
+  font-size: .9rem;
+}
+
+.error-text { flex: 1; }
+
+.error-close {
+  background: transparent;
+  border: none;
+  color: $danger;
+  cursor: pointer;
+  font-size: .95rem;
+}
+
+// ── Tarjetas ────────────────────────────────────────────────────
+.card {
+  background: #fff;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-no-padding-bottom {
+  padding-bottom: 0;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: $text-dark;
+  margin: 0 0 1rem;
+}
+
+.plus {
+  color: $primary;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.icon-title { margin-bottom: 0; }
+.tag-icon { font-size: 1rem; }
+
+.cat-divider {
+  height: 1px;
+  background: $gray-200;
+  margin: 1rem -1.5rem;
+}
+
+// ── Botón Agregar Nueva Categoría ──────────────────────────────
+.btn-agregar {
+  width: 100%;
+  background: $primary;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: .8rem 1rem;
+  font-size: .95rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  transition: background .2s;
+
+  &:hover { background: color.adjust($primary, $lightness: -8%); }
+
+  .plus { color: #fff; }
+}
+
+// ── Formulario nueva categoría ─────────────────────────────────
+.form-nueva {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.input-text {
+  width: 100%;
+  padding: .65rem .9rem;
+  border: 1px solid $gray-200;
+  border-radius: 8px;
+  font-size: .9rem;
+  box-sizing: border-box;
+
+  &:focus { outline: none; border-color: $primary; }
+  &:disabled { background: $gray-100; }
+}
+
+.form-actions {
+  display: flex;
+  gap: .6rem;
+}
+
+.btn {
+  border-radius: 8px;
+  padding: .55rem 1.2rem;
+  font-size: .875rem;
+  cursor: pointer;
+  border: none;
+  transition: all .2s;
+}
+
+.btn-primary {
+  background: $primary;
+  color: #fff;
+  &:hover { background: color.adjust($primary, $lightness: -8%); }
+  &:disabled { opacity: .6; cursor: not-allowed; }
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid $gray-200;
+  color: $gray-500;
+  &:hover { border-color: $primary; color: $primary; }
+}
+
+.form-error {
+  color: $danger;
+  font-size: .82rem;
+  margin: 0;
+}
+
+// ── Loading ─────────────────────────────────────────────────────
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.spinner {
+  width: 32px; height: 32px;
+  border: 4px solid $gray-200;
+  border-top-color: $primary;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+// ── Lista de categorías ─────────────────────────────────────────
+.cat-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .9rem 0;
+  border-bottom: 1px solid $gray-200;
+
+  &:last-child { border-bottom: none; padding-bottom: 1.25rem; }
+}
+
+.cat-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+}
+
+.cat-nombre {
+  font-size: .95rem;
+  font-weight: 600;
+  color: $text-dark;
+}
+
+.cat-count {
+  font-size: .78rem;
+  color: $gray-500;
+}
+
+.cat-item-edit { flex: 1; margin-right: 1rem; }
+.input-edit { padding: .45rem .7rem; }
+
+.cat-item-actions {
+  display: flex;
+  gap: .4rem;
+}
+
+.btn-icon {
+  background: $gray-100;
+  border: none;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: .85rem;
+  transition: background .2s;
+
+  &:hover { background: $primary-lt; }
+}
+
+.btn-icon-danger:hover {
+  background: $danger-lt;
+}
+
+// ── Vacío ───────────────────────────────────────────────────────
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem 1.75rem;
+  color: $gray-500;
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: .85rem;
+  opacity: .5;
+}
+
+.empty-title {
+  margin: 0 0 .2rem;
+  font-size: .95rem;
+  color: $text-dark;
+}
+
+.empty-subtitle {
+  margin: 0;
+  font-size: .82rem;
+}
+
+// ── Caja de información ──────────────────────────────────────────
+.info-box {
+  background: $blue-info;
+  border: 1px solid $blue-info-border;
+  border-radius: $radius;
+  padding: 1rem 1.25rem;
+}
+
+.info-box-title {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 600;
+  font-size: .88rem;
+  color: $primary;
+  margin-bottom: .5rem;
+}
+
+.info-box ul {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.info-box li {
+  font-size: .85rem;
+  color: color.adjust($primary, $lightness: 10%);
+  margin-bottom: .25rem;
+}

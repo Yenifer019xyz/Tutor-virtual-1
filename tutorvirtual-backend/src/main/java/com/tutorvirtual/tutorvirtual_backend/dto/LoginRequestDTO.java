@@ -2,22 +2,14 @@ package com.tutorvirtual.tutorvirtual_backend.dto;
 
 public class LoginRequestDTO {
 
-    private String nombreUsuario;
+    private String email;  // ✅ CAMBIO
     private String contraseña;
 
-    public String getNombreUsuario() {
-        return nombreUsuario;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public void setNombreUsuario(String nombreUsuario) {
-        this.nombreUsuario = nombreUsuario;
-    }
-
-    public String getContraseña() {
-        return contraseña;
-    }
-
-    public void setContraseña(String contraseña) {
-        this.contraseña = contraseña;
+    public String getContraseña() { return contraseña; }
+    public void setContraseña(String contraseña) { 
+        this.contraseña = contraseña; 
     }
 }

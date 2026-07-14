@@ -9,4 +9,8 @@ import com.tutorvirtual.tutorvirtual_backend.entity.Usuario;
 public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 
     Optional<Usuario> findByNombreUsuario(String nombreUsuario);
+
+    Optional<Usuario> findByEmail(String email); 
+
+    Optional<Usuario> findByResetToken(String resetToken);
 }

@@ -1,0 +1,114 @@
+<div class="uni-header">
+  <img src="assets/logo.png" alt="UNAMBA" class="uni-logo">
+</div>
+
+<header class="cat-header">
+  <div class="cat-header-text">
+    <h1>Gestión de Categorías</h1>
+    <p>Administrar categorías de trámites documentarios</p>
+  </div>
+  <button class="btn-volver" (click)="volverAlPanel()">Volver al Panel</button>
+</header>
+
+<section class="container cat-container">
+
+  <!-- Banner de error -->
+  <div class="error-banner" *ngIf="errorCarga">
+    <span class="error-icon">⚠️</span>
+    <span class="error-text">{{ errorCarga }}</span>
+    <button class="error-close" (click)="cerrarError()">✕</button>
+  </div>
+
+  <!-- Tarjeta: Nueva Categoría -->
+  <div class="card">
+    <h2 class="card-title"><span class="plus">+</span> Nueva Categoría</h2>
+
+    <button class="btn-agregar" *ngIf="!mostrarFormulario" (click)="abrirFormulario()">
+      <span class="plus">+</span> Agregar Nueva Categoría
+    </button>
+
+    <!-- Formulario inline -->
+    <div class="form-nueva" *ngIf="mostrarFormulario">
+      <input
+        type="text"
+        class="input-text"
+        placeholder="Nombre de la categoría"
+        [(ngModel)]="nombreNuevaCategoria"
+        (keydown.enter)="guardarNuevaCategoria()"
+        [disabled]="guardando"
+      />
+      <div class="form-actions">
+        <button class="btn btn-primary" [disabled]="guardando" (click)="guardarNuevaCategoria()">
+          {{ guardando ? 'Guardando...' : 'Guardar' }}
+        </button>
+        <button class="btn btn-outline" [disabled]="guardando" (click)="cancelarFormulario()">
+          Cancelar
+        </button>
+      </div>
+      <p class="form-error" *ngIf="errorFormulario">⚠️ {{ errorFormulario }}</p>
+    </div>
+  </div>
+
+  <!-- Tarjeta: Categorías Registradas -->
+  <div class="card card-no-padding-bottom">
+    <h2 class="card-title icon-title">
+      <span class="tag-icon">🏷️</span> Categorías Registradas ({{ categorias.length }})
+    </h2>
+
+    <div class="cat-divider"></div>
+
+    <!-- Loading -->
+    <div class="loading-state" *ngIf="cargando">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Lista -->
+    <div class="cat-list" *ngIf="!cargando && categorias.length > 0">
+      <div class="cat-item" *ngFor="let cat of categorias">
+
+        <div class="cat-item-info" *ngIf="categoriaEditandoId !== cat.id">
+          <span class="cat-nombre">{{ cat.nombre }}</span>
+          <span class="cat-count">{{ cat.totalDocumentos }} documento{{ cat.totalDocumentos !== 1 ? 's' : '' }}</span>
+        </div>
+
+        <div class="cat-item-edit" *ngIf="categoriaEditandoId === cat.id">
+          <input
+            type="text"
+            class="input-text input-edit"
+            [(ngModel)]="nombreEditado"
+            (keydown.enter)="guardarEdicion(cat.id)"
+          />
+        </div>
+
+        <div class="cat-item-actions">
+          <ng-container *ngIf="categoriaEditandoId !== cat.id">
+            <button class="btn-icon" title="Editar" (click)="iniciarEdicion(cat)">✏️</button>
+            <button class="btn-icon btn-icon-danger" title="Eliminar" (click)="eliminarCategoria(cat)">🗑️</button>
+          </ng-container>
+          <ng-container *ngIf="categoriaEditandoId === cat.id">
+            <button class="btn-icon" title="Guardar" (click)="guardarEdicion(cat.id)">✅</button>
+            <button class="btn-icon" title="Cancelar" (click)="cancelarEdicion()">✕</button>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vacío -->
+    <div class="empty-state" *ngIf="!cargando && categorias.length === 0">
+      <span class="empty-icon">🏷️</span>
+      <p class="empty-title">No hay categorías registradas</p>
+      <p class="empty-subtitle">Crea una nueva categoría para comenzar</p>
+    </div>
+  </div>
+
+  <!-- Info box -->
+  <div class="info-box">
+    <div class="info-box-title"><span>ℹ️</span> Información sobre las categorías:</div>
+    <ul>
+      <li>Las categorías se utilizan para organizar los documentos PDF</li>
+      <li>Al eliminar una categoría, los documentos asociados quedarán sin categoría</li>
+      <li>Los nombres de categorías deben ser descriptivos y únicos</li>
+    </ul>
+  </div>
+
+</section>

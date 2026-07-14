@@ -5,7 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
+
 
 @Entity
 @Table(name = "documentos")
@@ -13,7 +15,7 @@ public class Documento {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     @Column(name = "nombre_archivo", nullable = false)
     private String nombreArchivo;
@@ -29,10 +31,33 @@ public class Documento {
 
     @Column(name = "ruta_archivo", nullable = false)
     private String rutaArchivo;
+    
+    
+    @Lob
+@Column(columnDefinition = "LONGTEXT")
+private String contenidoTexto;
+public String getContenidoTexto() {
+    return contenidoTexto;
+}
+
+public void setContenidoTexto(String contenidoTexto) {
+    this.contenidoTexto = contenidoTexto;
+}
+
+private String geminiFileId;
+
+public String getGeminiFileId() {
+    return geminiFileId;
+}
+
+public void setGeminiFileId(String geminiFileId) {
+    this.geminiFileId = geminiFileId;
+}
+
 
     // Getters y setters
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
 
     public String getNombreArchivo() { return nombreArchivo; }
     public void setNombreArchivo(String nombreArchivo) { this.nombreArchivo = nombreArchivo; }

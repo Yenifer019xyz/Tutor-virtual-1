@@ -23,7 +23,8 @@ export class AdminRegister {
     usuario: ['', [Validators.required, Validators.minLength(4)]],
     correo: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]],
-    confirmPassword: ['', [Validators.required]]
+    confirmPassword: ['', [Validators.required]],
+    codigoRegistro: ['', [Validators.required]]
   }, {
     validators: this.passwordsIguales
   });
@@ -46,7 +47,8 @@ export class AdminRegister {
       nombreUsuario: this.registerForm.value.usuario,
       correo: this.registerForm.value.correo,
       contraseña: this.registerForm.value.password,
-      confirmarContraseña: this.registerForm.value.confirmPassword
+      confirmarContraseña: this.registerForm.value.confirmPassword,
+      codigoRegistro: this.registerForm.value.codigoRegistro
     };
 
     this.authService.register(payload).subscribe({

@@ -1,156 +1,600 @@
-.dashboard-section {
-    margin-top: 1.5rem;
+/* =========================
+   HEADER UNIVERSIDAD
+========================= */
+
+/* Cabecera blanca superior */
+.uni-header {
+  background-color: #ffffff;
+  padding: 12px 40px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
 }
 
-/* ❌ ELIMINAMOS los estilos antiguos de layout horizontal */
-/* .upload-area-wrapper { flex: 1; } */
-/* .document-list-wrapper { width: 420px; } */
+/* =========================
+   NAVBAR MODERNA AZUL
+========================= */
 
-/* ✅ AÑADIMOS márgenes entre las secciones para el layout vertical */
-.upload-area-section {
-    margin-bottom: 1.5rem; 
+/* Navbar Azul Principal */
+.admin-navbar {
+  background-color: #0b3994; /* El azul marino exacto de la UNAMBA */
+  color: #ffffff;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
-.document-list-section {
-    margin-bottom: 1.5rem; 
+.admin-navbar-left h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
 }
 
+.admin-navbar-left p {
+  margin: 4px 0 0 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  opacity: 0.9;
+}
+
+/* Contenedor derecho del menú */
+.admin-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 28px; /* Separación horizontal uniforme */
+}
+
+/* Ítems del menú e hipervínculos */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.nav-item:hover {
+  opacity: 0.8;
+}
+
+/* Botón de cerrar sesión con reset completo */
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 400;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+
+.logout-btn:hover {
+  opacity: 0.8;
+}
+
+// ==========================================
+// CONTENEDOR PRINCIPAL
+// ==========================================
+.dashboard-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+// ==========================================
+// SECCIÓN: SUBIR DOCUMENTOS
+// ==========================================
+.upload-section {
+  margin-bottom: 2rem;
+}
 
 .section-title {
-    margin-bottom: 0.75rem;
-    color: #333;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 1rem 0;
 }
 
-/* --- Área de Carga --- */
 .upload-card {
-    padding: 1rem;
-    background-color: #fafbfd; /* Fondo ligeramente gris para el área de arrastre */
-    border: 2px dashed #e0e6ed; /* Borde punteado como en la imagen */
-    text-align: center;
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
 }
 
-.drag-drop-area {
-    padding: 2rem 1rem;
+// ✅ GRID MODIFICADO: Categoría primero (1fr), luego área de carga (3fr)
+.upload-grid {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 1rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
 }
 
-.upload-icon-placeholder {
-    font-size: 2rem;
-    color: #052f83;
-}
+// ✅ Selector de categoría (ahora a la izquierda)
+.category-selector {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 
-.upload-text {
-    color: #6b7a8a;
-    margin: 0.5rem 0 1rem 0;
-}
+  .category-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+  }
 
-.file-input-hidden {
-    display: none; /* Oculta el input de archivo nativo */
-}
-
-.upload-button {
-    /* Estilos del botón de selección */
-    background-color: #052f83;
-    color: white;
-    padding: 0.6rem 1rem;
+  .category-select {
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
     border-radius: 8px;
+    font-size: 0.875rem;
+    background: white;
     cursor: pointer;
+    transition: all 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: #052f83;
+      box-shadow: 0 0 0 3px rgba(5, 47, 131, 0.1);
+    }
+
+    &:disabled {
+      background: #f3f4f6;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
 }
 
-/* --- Barra de Búsqueda --- */
-.search-bar-container {
-    margin-bottom: 1.5rem;
-}
+// ✅ Área de carga con Drag & Drop (ahora a la derecha)
+.upload-area {
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 2rem 1rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
 
-.search-input {
-    width: 100%;
-    padding: 0.6rem 1rem;
+  &:hover:not(.loading) {
+    border-color: #052f83;
+    background: rgba(5, 47, 131, 0.02);
+  }
+
+  // ✅ Estado cuando se arrastra
+  &.dragging {
+    border-color: #052f83;
+    background: rgba(5, 47, 131, 0.08);
+    border-style: solid;
+    transform: scale(1.02);
+
+    .upload-icon {
+      color: #052f83;
+      transform: scale(1.1);
+    }
+
+    .upload-text {
+      color: #052f83;
+      font-weight: 600;
+    }
+  }
+
+  // ✅ Estado de carga
+  &.loading {
+    border-color: #9ca3af;
+    background: #f9fafb;
+    pointer-events: none;
+
+    .upload-icon {
+      color: #6b7280;
+    }
+  }
+
+  .upload-icon {
+    color: #9ca3af;
+    margin: 0 auto 1rem auto;
+    transition: all 0.3s ease;
+
+    // ✅ Animación durante carga
+    &.animate {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+  }
+
+  .upload-text {
+    color: #6b7280;
+    margin: 0 0 1rem 0;
+    font-size: 0.9375rem;
+    transition: all 0.3s ease;
+
+    &.loading-text {
+      color: #6b7280;
+      font-weight: 500;
+    }
+  }
+
+  .file-input-hidden {
+    display: none;
+  }
+
+  .upload-button {
+    background: #052f83;
+    color: white;
+    padding: 0.75rem 1.5rem;
     border-radius: 8px;
-    border: 1px solid #e0e6ed;
-    box-sizing: border-box;
+    border: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+
+    &:hover:not(.disabled) {
+      background: #041f5c;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    &.disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
 }
 
-/* --- Lista de Documentos --- */
-.documents-container {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+// ✅ Animación de pulso
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+// ==========================================
+// SECCIÓN: FILTROS
+// ==========================================
+.filters-section {
+  margin-bottom: 2rem;
+}
+
+.filters-grid {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.search-wrapper {
+  position: relative;
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.625rem 1rem 0.625rem 2.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: #052f83;
+      box-shadow: 0 0 0 3px rgba(5, 47, 131, 0.1);
+    }
+  }
+}
+
+.category-filter {
+  padding: 0.625rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: #052f83;
+    box-shadow: 0 0 0 3px rgba(5, 47, 131, 0.1);
+  }
+}
+
+// ==========================================
+// SECCIÓN: LISTA DE DOCUMENTOS
+// ==========================================
+.documents-section {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.documents-header {
+  padding: 1rem 1.5rem;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+
+  .documents-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+  }
+}
+
+.documents-list {
+  // Sin padding para que los items ocupen todo el ancho
 }
 
 .document-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.75rem 1rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 0.2s;
 
-.doc-info-group {
-    display: flex;
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: #f9fafb;
+  }
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
     gap: 0.75rem;
-    align-items: center;
+  }
 }
 
-.pdf-icon {
-    font-size: 1.5rem;
-    color: #ff4d4f; /* Color para simular el icono de PDF */
+.document-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
 }
 
-.doc-name {
-    font-weight: 600;
+.document-icon {
+  background: #dbeafe;
+  padding: 0.75rem;
+  border-radius: 8px;
+  flex-shrink: 0;
+
+  svg {
+    color: #1e40af;
+    width: 24px;
+    height: 24px;
+  }
 }
 
-.doc-meta-data {
-    color: #6b7a8a;
-    font-size: 0.75rem;
-}
+.document-details {
+  min-width: 0;
+  flex: 1;
 
-.doc-actions {
+  .document-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #1f2937;
+    margin: 0 0 0.25rem 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .document-meta {
     display: flex;
     gap: 0.5rem;
+    align-items: center;
+    font-size: 0.875rem;
+    color: #6b7280;
+  }
 }
 
-.btn-icon {
+.document-category {
+  .category-badge {
+    display: inline-block;
+    padding: 0.375rem 0.75rem;
+    background: rgba(5, 47, 131, 0.1);
+    color: #052f83;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}
+
+.document-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+
+  @media (max-width: 1024px) {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &.view-btn {
+    color: #7c3aed;
     background: transparent;
-    border: none;
-    cursor: pointer;
-    font-size: 1rem;
-    padding: 0.2rem;
+
+    &:hover {
+      background: #f5f3ff;
+    }
+  }
+
+  &.download-btn {
+    color: #1d4ed8;
+    background: transparent;
+
+    &:hover {
+      background: #dbeafe;
+    }
+  }
+
+  &.update-btn {
+    color: #059669;
+    background: transparent;
+
+    &:hover {
+      background: #d1fae5;
+    }
+  }
+
+  &.delete-btn {
+    color: #dc2626;
+    background: transparent;
+
+    &:hover {
+      background: #fee2e2;
+    }
+  }
 }
 
-.btn-danger {
-    color: #ff4d4f; /* Rojo para el icono de borrar */
+.no-documents {
+  padding: 3rem 1.5rem;
+  text-align: center;
+
+  .no-docs-icon {
+    color: #d1d5db;
+    margin: 0 auto 1rem auto;
+  }
+
+  p {
+    color: #6b7280;
+    font-size: 0.9375rem;
+    margin: 0;
+  }
 }
 
-/* --- Estadísticas Inferiores --- */
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-top: 1.5rem;
+// ==========================================
+// SECCIÓN: ESTADÍSTICAS
+// ==========================================
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .stat-card {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem;
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .stat-icon {
-    font-size: 1.5rem;
-    /* Colores específicos para los iconos */
-    &.icon-upload { color: #052f83; }
-    &.icon-category { color: #28a745; }
+  padding: 0.75rem;
+  border-radius: 8px;
+  flex-shrink: 0;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  &.blue {
+    background: #dbeafe;
+
+    svg {
+      color: #1e40af;
+    }
+  }
+
+  &.green {
+    background: #d1fae5;
+
+    svg {
+      color: #059669;
+    }
+  }
+
+  &.purple {
+    background: #f5f3ff;
+
+    svg {
+      color: #7c3aed;
+    }
+  }
 }
 
-.stat-value {
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin: 0;
-}
-
-.stat-label {
-    margin: 0;
-    color: #6b7a8a;
+.stat-content {
+  .stat-label {
     font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0 0 0.25rem 0;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+  }
+}
+.uni-logo {
+  height: 65px; /* Ajuste proporcional al logo institucional */
+  object-fit: contain;
 }

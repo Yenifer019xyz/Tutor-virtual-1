@@ -1,35 +1,50 @@
 <app-navbar></app-navbar>
 
-<section class="login-section">
-  <div class="login-card">
-    
-    <!-- Contenedor del Icono del Escudo -->
-    <div class="shield-icon-container">
-      <!-- Usaremos CSS para el estilo del escudo -->
+<section class="recovery-section">
+  <div class="recovery-card">
+
+    <div class="icon-circle">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"></path>
+      </svg>
     </div>
 
-    <h3>Panel de Administrador</h3>
+    <h2>Panel de Administrador</h2>
     <p class="subtitle">Ingresa tus credenciales para continuar</p>
 
-    <form (ngSubmit)="onLogin()" [formGroup]="loginForm" class="login-form">
-      <h5 style="text-align: left;">Usuario</h5>
-      <input formControlName="username" placeholder="Nombre de Usuario" class="app-input" type="text" />
-      <h5 style="text-align: left;">Contraseña</h5>
-      <input type="password" formControlName="password" placeholder="Ingresar Contraseña" class="app-input" />
-      <button type="submit" class="btn btn-primary login-button">Iniciar Sesión</button>
+    <form (ngSubmit)="onLogin()" [formGroup]="loginForm" class="recovery-form" autocomplete="off">
+
+      <label style="font-weight: bold;">Correo electrónico</label>
+      <div class="input-with-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="M22 6l-10 7L2 6"></path>
+        </svg>
+        <input formControlName="email" placeholder="correo@unamba.edu.pe" type="email" autocomplete="new-password" />
+      </div>
+
+      <label style="margin-top: 1rem; font-weight: bold;">Contraseña</label>
+      <div class="input-with-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <input formControlName="password" placeholder="Ingrese la contraseña" type="password" autocomplete="new-password" />
+      </div>
+
+      <button type="submit" class="btn-enviar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"></path>
+        </svg>
+        Iniciar Sesión
+      </button>
     </form>
 
-      <br>
-      <br>
-        <a class="login-texto-container">
-          <span>¿No tienes una cuenta?</span>
-        </a>
-        <a
-  class="login-link-container btn btn-primary"
-  (click)="goRegister()">
-  Regístrate aquí.
-</a>
+    <a class="volver-link" (click)="goForgotPassword()">¿Olvidaste tu contraseña?</a>
 
+    <p class="texto-secundario">
+      ¿No tienes una cuenta? <a class="registrate-link" (click)="goRegister()">Regístrate aquí</a>
+    </p>
 
   </div>
 </section>

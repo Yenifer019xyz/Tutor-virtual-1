@@ -1,53 +1,117 @@
-// src/app/chat-tutor/chat-tutor.component.ts
-import { Component } from '@angular/core';
+import { Component, ViewChild, ElementRef } from '@angular/core';
 import { Footer } from "../../shared/footer/footer";
 import { Navbar } from "../../shared/navbar/navbar";
-
 import { ChatMessage } from '../models/chat-message.model';
-import { CommonModule } from '@angular/common'; // Import CommonModule for directives
-import { FormsModule } from '@angular/forms'; // Import FormsModule for ngModel
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ChatService } from '../../services/chat.service';
+import { TextFormatPipe } from '../../pipes/text-format.pipe';
 
 @Component({
   selector: 'app-chat-tutor',
-  imports: [Footer, Navbar, CommonModule, FormsModule], // Add CommonModule and FormsModule
+  imports: [Footer, Navbar, CommonModule, FormsModule, TextFormatPipe],
   templateUrl: './chat-tutor.html',
   styleUrl: './chat-tutor.scss',
   standalone: true,
 })
 export class ChatTutor {
-  messages: ChatMessage[] = []; // Chat starts empty
-  newMessageText: string = '';
 
-  sendMessage(): void {
-    if (this.newMessageText.trim()) {
-      // Add user message
-      this.messages.push({
-        text: this.newMessageText,
-        sender: 'user',
-        timestamp: new Date()
-      });
-      const userQuery = this.newMessageText;
-      this.newMessageText = ''; // Clear input field
-      
-      // Simulate a coherent bot response (replace with API call for real AI)
-      this.simulateBotResponse(userQuery);
+  @ViewChild('messagesContainer') private messagesContainer!: ElementRef;
+
+  messages: ChatMessage[] = [];
+  newMessageText = '';
+  cargando = false;
+
+  constructor(private chatService: ChatService) {}
+
+  onEnterPress(event: any): void {
+    if (!event.shiftKey) {
+      event.preventDefault();
+      this.sendMessage();
     }
   }
 
-  simulateBotResponse(query: string): void {
-    let botResponse = 'Lo siento, no tengo una respuesta programada para eso.';
+  sendMessage(): void {
+    if (!this.newMessageText.trim()) return;
+
+    this.messages.push({
+      text: this.newMessageText,
+      sender: 'user',
+      timestamp: new Date()
+    });
+
+    const pregunta = this.newMessageText;
+    this.newMessageText = '';
+    this.cargando = true;
     
-    if (query.toLowerCase().includes('constancia')) {
-      botResponse = 'Para obtener una constancia de estudios: 1. Solicitar en secretaría académica 2. Presentar recibo de matrícula vigente 3. Pagar el derecho correspondiente 4. Recoger el mismo día.';
+    setTimeout(() => this.scrollToBottom(), 50);
+
+    this.chatService.preguntar(pregunta).subscribe({
+      next: (res: { respuesta: string }) => {
+        this.messages.push({
+          text: res.respuesta,
+          sender: 'bot',
+          timestamp: new Date()
+        });
+        this.cargando = false;
+      },
+      error: (error: any) => {
+        this.messages.push({
+          text: 'Error al conectar con el servidor',
+          sender: 'bot',
+          timestamp: new Date()
+        });
+        this.cargando = false;
+      }
+    });
+  }
+
+  private scrollToBottom(): void {
+    try {
+      const container = this.messagesContainer.nativeElement;
+      container.scrollTop = container.scrollHeight;
+    } catch (err) {
+      console.error('Error al hacer scroll:', err);
+    }
+  }
+
+  // ✅ CORREGIDO: Usar el endpoint /descargar-conversacion con el formato correcto
+  descargarConversacionCompleta(): void {
+    if (this.messages.length === 0) {
+      alert('No hay mensajes para descargar.');
+      return;
     }
 
-    setTimeout(() => { // Simulate API latency
-      this.messages.push({
-        text: botResponse,
-        sender: 'bot',
-        timestamp: new Date()
+    // ✅ Convertir mensajes al formato esperado por el backend
+    const mensajesParaPDF = this.messages.map(msg => ({
+      tipo: msg.sender === 'user' ? 'consulta' : 'respuesta',
+      texto: msg.text
+    }));
+
+    console.log('📄 Enviando', mensajesParaPDF.length, 'mensajes al backend');
+
+    // ✅ Llamar al nuevo endpoint
+    this.chatService.descargarConversacionCompleta(mensajesParaPDF)
+      .subscribe({
+        next: (blob: Blob) => {
+          console.log('✅ PDF generado, tamaño:', blob.size, 'bytes');
+          
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `conversacion-unamba-${Date.now()}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+          
+          const totalConsultas = this.messages.filter(m => m.sender === 'user').length;
+          alert(`✅ PDF descargado con ${totalConsultas} consultas y respuestas`);
+        },
+        error: (error: any) => {
+          console.error('❌ Error al generar PDF:', error);
+          alert('Error al generar el PDF. Revisa la consola para más detalles.');
+        }
       });
-      // Logic to scroll to the bottom of the chat can be added here
-    }, 1000);
   }
 }

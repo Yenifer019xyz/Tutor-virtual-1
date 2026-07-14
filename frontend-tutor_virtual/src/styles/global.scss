@@ -104,3 +104,13 @@ body {
   color: var(--primary);
   border: 1px solid rgba(15,98,254,0.12);
 }
+
+html {
+  /* Por defecto la base es 16px. Subirla a 18px aumentará proporcionalmente todo */
+  font-size: 18px; 
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

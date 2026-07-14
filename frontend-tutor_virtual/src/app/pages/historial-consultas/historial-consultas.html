@@ -1,0 +1,364 @@
+<div class="uni-header">
+  
+  <button class="back-dashboard-btn" routerLink="/admin-dashboard" title="Regresar al Dashboard">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+  </button>
+
+  <img src="assets/logo.png" alt="UNAMBA" class="uni-logo">
+</div>
+
+<header class="module-blue-bar">
+  <div class="bar-content">
+    <div class="module-titles">
+      <div class="title-text-only">
+        <h1> Historial y estadísticas de consultas</h1>
+      </div>
+      <p>Administración del tutor virtual</p>
+    </div>
+  </div>
+</header>
+
+<section class="container historial-section">
+  <!-- ── TABS DE NAVEGACIÓN ────────────────────────────────────── -->
+<nav class="tabs-nav">
+  
+  <button class="tab-btn" [class.active]="vistaActiva === 'historial'" (click)="cambiarVista('historial')">
+    <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+      <polyline points="3 3 3 8 8 8"/>
+      <line x1="12" y1="7" x2="12" y2="12"/>
+      <line x1="12" y1="12" x2="16" y2="14"/>
+    </svg>
+    <span>Historial</span>
+  </button>
+
+  <button class="tab-btn" [class.active]="vistaActiva === 'estadisticas'" (click)="cambiarVista('estadisticas')">
+    <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10"/>
+      <line x1="12" y1="20" x2="12" y2="4"/>
+      <line x1="6" y1="20" x2="6" y2="14"/>
+    </svg>
+    <span>Estadísticas</span>
+  </button>
+
+  <button class="tab-btn" [class.active]="vistaActiva === 'reporte'" (click)="cambiarVista('reporte')">
+    <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+      <line x1="16" y1="2" x2="16" y2="6"/>
+      <line x1="8" y1="2" x2="8" y2="6"/>
+      <line x1="3" y1="10" x2="21" y2="10"/>
+    </svg>
+    <span>Reporte por período</span>
+  </button>
+
+  <button class="tab-btn" [class.active]="vistaActiva === 'noRespondidas'" (click)="cambiarVista('noRespondidas')">
+    <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+      <line x1="12" y1="9" x2="12" y2="13"/>
+      <line x1="12" y1="17" x2="12.01" y2="17"/>
+    </svg>
+    <span>No respondidas</span>
+    <span class="badge-alert"></span>
+  </button>
+
+</nav>
+
+  <!-- ── SPINNER ───────────────────────────────────────────────── -->
+  <div class="loading-overlay" *ngIf="cargando">
+    <div class="spinner"></div>
+    <p>Cargando datos...</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- VISTA: HISTORIAL  (RF21, RF22, RF23, RF24, RF27)          -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div *ngIf="vistaActiva === 'historial' && !cargando">
+
+    <!-- Buscador RF24 -->
+    <div class="search-row">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="search"
+          class="search-input"
+          placeholder="Buscar por palabra clave en pregunta o respuesta..."
+          [(ngModel)]="busqueda"
+          (input)="filtrar()"
+          (keydown.enter)="buscarEnBackend()"
+        />
+      </div>
+      <button class="btn btn-primary search-btn" (click)="buscarEnBackend()">Buscar</button>
+    </div>
+
+    <!-- Contador -->
+    <div class="result-count">
+      <span>{{ consultasFiltradas.length }} consulta{{ consultasFiltradas.length !== 1 ? 's' : '' }} encontrada{{ consultasFiltradas.length !== 1 ? 's' : '' }}</span>
+      <span *ngIf="busqueda" class="clear-search" (click)="busqueda=''; filtrar()">✕ Limpiar</span>
+    </div>
+
+    <!-- Lista RF22 / RF23 -->
+    <div class="consultas-list">
+      <div
+        class="consulta-card"
+        *ngFor="let c of consultasFiltradas"
+        [class.expandida]="consultaExpandida === c.id"
+        [class.no-respondida]="!c.respondidaCorrectamente"
+        (click)="toggleExpandir(c.id)"
+      >
+        <!-- Cabecera de la tarjeta -->
+<div class="consulta-header">
+  <div class="consulta-meta">
+    
+    <span class="badge badge--ok" *ngIf="c.respondidaCorrectamente">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      Respondida
+    </span>
+
+    <span class="badge badge--warn" *ngIf="!c.respondidaCorrectamente">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      Sin respuesta
+    </span>
+    
+    <span class="meta-tramite" *ngIf="c.tramiteRelacionado">
+      <svg class="file-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+        <polyline points="10 9 9 9 8 9"></polyline>
+      </svg>
+      {{ c.tramiteRelacionado }}
+    </span>
+
+  </div>
+
+          <!-- RF23 – fecha y hora -->
+<div class="consulta-datetime">
+          <span class="meta-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="datetime-icon">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            {{ formatearFecha(c.fechaHora) }}
+          </span>
+          
+          <span class="meta-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="datetime-icon">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            {{ formatearHora(c.fechaHora) }}
+          </span>
+        </div>
+
+        <button class="btn-delete" title="Eliminar registro" (click)="eliminarConsulta(c.id, $event)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            <line x1="10" y1="11" x2="10" y2="17"></line>
+            <line x1="14" y1="11" x2="14" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p class="consulta-pregunta">{{ c.pregunta }}</p>
+
+      <div class="consulta-respuesta" *ngIf="consultaExpandida === c.id">
+        <strong>Respuesta del tutor:</strong>
+        <p>{{ c.respuesta }}</p>
+      </div>
+
+<div class="card-footer-separator">
+      <span class="expand-hint" (click)="consultaExpandida = (consultaExpandida === c.id ? null : c.id)">
+        <svg *ngIf="consultaExpandida !== c.id" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        <svg *ngIf="consultaExpandida === c.id" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        {{ consultaExpandida === c.id ? 'Ocultar respuesta' : 'Ver respuesta' }}
+      </span>
+    </div>
+      </div>
+
+    <div class="empty-state" *ngIf="consultasFiltradas.length === 0">
+      <svg class="empty-svg" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+      <p>No se encontraron consultas</p>
+      <small *ngIf="busqueda">Intenta con otras palabras clave</small>
+      <small *ngIf="!busqueda">Aún no hay consultas registradas. Usa el chat para generar historial.</small>
+    </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- VISTA: ESTADÍSTICAS  (RF25)                               -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div *ngIf="vistaActiva === 'estadisticas' && !cargando">
+
+    <div class="stats-header">
+      <h3 class="section-title">Trámites más consultados</h3>
+      <span class="total-badge">Total: {{ totalConsultasEstadistica }} consultas</span>
+    </div>
+
+    <div class="stats-list">
+      <div class="stat-row" *ngFor="let e of estadisticas; let i = index">
+        <span class="stat-rank">#{{ i + 1 }}</span>
+        <div class="stat-info">
+          <div class="stat-name-row">
+            <span class="stat-name">{{ e.tramite }}</span>
+            <span class="stat-count">{{ e.cantidad }}</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" [style.width.%]="porcentaje(e.cantidad)"></div>
+          </div>
+          <span class="stat-pct">{{ porcentaje(e.cantidad) }}% del total</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="estadisticas.length === 0">
+      <span class="empty-icon">📊</span>
+      <p>No hay estadísticas disponibles aún</p>
+      <small>Las estadísticas se generan automáticamente cuando los usuarios hacen consultas al chat.</small>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- VISTA: REPORTE POR PERÍODO  (RF26)                        -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div *ngIf="vistaActiva === 'reporte' && !cargando">
+
+    <!-- Selector de período -->
+    <div class="periodo-selector">
+      <button class="periodo-btn" [class.active]="periodoSeleccionado === 'dia'"
+        (click)="periodoSeleccionado='dia'; cargarReporte()">Hoy</button>
+      <button class="periodo-btn" [class.active]="periodoSeleccionado === 'semana'"
+        (click)="periodoSeleccionado='semana'; cargarReporte()">Esta semana</button>
+      <button class="periodo-btn" [class.active]="periodoSeleccionado === 'mes'"
+        (click)="periodoSeleccionado='mes'; cargarReporte()">Este mes</button>
+    </div>
+
+    <div *ngIf="reporte">
+
+      <!-- Resumen en tarjetas -->
+      <div class="reporte-cards">
+        <div class="reporte-card reporte-card--total">
+          <p class="rc-value">{{ reporte.totalConsultas }}</p>
+          <p class="rc-label">Total consultas</p>
+        </div>
+        <div class="reporte-card reporte-card--ok">
+          <p class="rc-value">{{ reporte.respondidas }}</p>
+          <p class="rc-label">Respondidas</p>
+        </div>
+        <div class="reporte-card reporte-card--warn">
+          <p class="rc-value">{{ reporte.noRespondidas }}</p>
+          <p class="rc-label">Sin respuesta</p>
+        </div>
+        <div class="reporte-card reporte-card--pct">
+          <p class="rc-value">{{ porcentajeRespondidas() }}%</p>
+          <p class="rc-label">Tasa de respuesta</p>
+        </div>
+      </div>
+
+      <!-- Gráfico de barras -->
+      <div class="chart-section">
+        <h4 class="chart-title">Consultas por período</h4>
+        <div class="bar-chart">
+          <div class="bar-group" *ngFor="let d of reporte.detalle">
+            <div class="bar-wrapper">
+              <span class="bar-count">{{ d.cantidad }}</span>
+              <div class="bar" [style.height.%]="(d.cantidad / maxDetalle()) * 100"></div>
+            </div>
+            <span class="bar-label">{{ d.fecha }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="reporte.totalConsultas === 0">
+        <span class="empty-icon">📅</span>
+        <p>Sin consultas en este período</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- VISTA: NO RESPONDIDAS  (RF28)                             -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div *ngIf="vistaActiva === 'noRespondidas' && !cargando">
+
+    <div class="alert-banner">
+      <span>⚠️</span>
+      <p>Estas consultas <strong>no pudieron ser respondidas</strong> correctamente por el tutor virtual. Revísalas para mejorar la base de conocimiento.</p>
+    </div>
+
+    <div class="consultas-list">
+      <div class="consulta-card no-respondida"
+        *ngFor="let c of noRespondidas"
+        (click)="toggleExpandir(c.id)"
+        [class.expandida]="consultaExpandida === c.id">
+
+        <div class="consulta-header">
+          <div class="consulta-meta">
+            <span class="badge badge--warn">⚠️ Sin respuesta adecuada</span>
+            <span class="meta-tramite" *ngIf="c.tramiteRelacionado">📁 {{ c.tramiteRelacionado }}</span>
+          </div>
+ <div class="consulta-datetime">
+          <span class="meta-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="datetime-icon">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            {{ formatearFecha(c.fechaHora) }}
+          </span>
+          
+          <span class="meta-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="datetime-icon">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            {{ formatearHora(c.fechaHora) }}
+          </span>
+        </div>
+
+        <button class="btn-delete" title="Eliminar registro" (click)="eliminarConsulta(c.id, $event)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            <line x1="10" y1="11" x2="10" y2="17"></line>
+            <line x1="14" y1="11" x2="14" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+
+        <p class="consulta-pregunta">{{ c.pregunta }}</p>
+
+        <div class="consulta-respuesta respuesta-fallida" *ngIf="consultaExpandida === c.id">
+          <strong>Respuesta emitida (incorrecta/incompleta):</strong>
+          <p>{{ c.respuesta }}</p>
+        </div>
+
+        <span class="expand-hint">{{ consultaExpandida === c.id ? '▲ Ocultar' : '▼ Ver respuesta emitida' }}</span>
+      </div>
+
+      <div class="empty-state" *ngIf="noRespondidas.length === 0">
+        <span class="empty-icon">✅</span>
+        <p>¡Excelente! Todas las consultas fueron respondidas correctamente</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<app-footer></app-footer>

@@ -1,20 +1,26 @@
 
 <header class="navbar card" style="display:flex; align-items:center; justify-content:space-between;">
   <div class="brand" style="display:flex; align-items:center; gap:.75rem;">
-    <!-- Botón de retroceso añadido aquí -->
     <button
-  *ngIf="mostrarFlecha()"
-  (click)="goBack()"
-  class="back-button"
->
-  ←
-</button>
-
-    
+      *ngIf="mostrarFlecha()"
+      (click)="goBack()"
+      class="back-button"
+    >
+      ←
+    </button>
     <img src="assets/logo.png" alt="logo" width="200" />
   </div>
+
   <nav style="display:flex; gap:1rem; align-items:center;">
-    <a routerLink="/admin-login" class="btn btn-primary">Administrador</a>
+    <!-- Menú admin cuando está logueado -->
+    <ng-container *ngIf="estaLogueado()">
+      <a routerLink="/admin-dashboard" class="nav-link">📄 Documentos</a>
+      <a routerLink="/historial-consultas" class="nav-link nav-link--active">📋 Historial</a>
+      <button class="btn btn-outline-danger" (click)="cerrarSesion()">Salir</button>
+    </ng-container>
+    <!-- Menú público -->
+    <ng-container *ngIf="!estaLogueado()">
+      <a routerLink="/admin-login" class="btn btn-primary">Administrador</a>
+    </ng-container>
   </nav>
 </header>
-

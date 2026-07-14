@@ -13,7 +13,7 @@ public class RegistroUsuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     @Column(name = "apellidos_nombres", nullable = false)
     private String apellidosNombres;
@@ -30,8 +30,8 @@ public class RegistroUsuario {
     
 
     // Getters y setters
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
     public String getApellidosNombres() { return apellidosNombres; }
     public void setApellidosNombres(String apellidosNombres) { this.apellidosNombres = apellidosNombres; }

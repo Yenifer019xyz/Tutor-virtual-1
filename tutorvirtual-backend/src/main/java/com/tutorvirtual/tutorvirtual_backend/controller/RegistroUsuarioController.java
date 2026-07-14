@@ -30,36 +30,62 @@ public class RegistroUsuarioController {
         this.usuarioService = usuarioService;
     }
 
-    @PostMapping
+   @PostMapping
     public ResponseEntity<?> registrar(@RequestBody RegistroRequestDTO dto) {
+
+        System.out.println("📥 Datos recibidos:");
+        System.out.println("Nombres: " + dto.getApellidosNombres());
+        System.out.println("Usuario: " + dto.getNombreUsuario());
+        System.out.println("Email: " + dto.getCorreo());
+        System.out.println("Contraseña: " + dto.getContraseña());
 
         // 1️⃣ Validar contraseñas
         if (!dto.getContraseña().equals(dto.getConfirmarContraseña())) {
-            return ResponseEntity
-                    .badRequest()
-                    .body("Las contraseñas no coinciden");
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "Las contraseñas no coinciden"));
         }
 
-        // 2️⃣ Guardar en registro_usuarios
-        RegistroUsuario registro = new RegistroUsuario();
-        registro.setApellidosNombres(dto.getApellidosNombres());
-        registro.setNombreUsuario(dto.getNombreUsuario());
-        registro.setCorreo(dto.getCorreo());
-        registro.setContraseña(dto.getContraseña());
+        // 2️⃣ Validar formato de email
+        if (!isValidEmail(dto.getCorreo())) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "Email inválido"));
+        }
 
-        registroService.registrar(registro);
+        try {
+            // 3️⃣ Guardar en registro_usuarios
+            RegistroUsuario registro = new RegistroUsuario();
+            registro.setApellidosNombres(dto.getApellidosNombres());
+            registro.setNombreUsuario(dto.getNombreUsuario());
+            registro.setCorreo(dto.getCorreo());
+            registro.setContraseña(dto.getContraseña());
 
-        // 3️⃣ Crear usuario para login
-        Usuario usuario = new Usuario();
-        usuario.setNombreUsuario(dto.getNombreUsuario());
-        usuario.setContraseña(dto.getContraseña());
+            RegistroUsuario registroGuardado = registroService.registrar(registro);
+            System.out.println("✅ Guardado en registro_usuarios: " + registroGuardado.getId());
 
-        usuarioService.registrar(usuario);
+            // 4️⃣ Crear usuario para login
+            Usuario usuario = new Usuario();
+            usuario.setEmail(dto.getCorreo());  // ✅ Email
+            usuario.setNombreUsuario(dto.getNombreUsuario());  // Display name
+            usuario.setContraseña(dto.getContraseña());
 
-        return ResponseEntity.ok(
-    Map.of("mensaje", "Usuario registrado correctamente")
-);
+            Usuario usuarioGuardado = usuarioService.registrar(usuario);
+            System.out.println("✅ Guardado en usuarios: " + usuarioGuardado.getId());
 
+            return ResponseEntity.ok(
+                Map.of("mensaje", "Usuario registrado correctamente")
+            );
+
+        } catch (RuntimeException e) {
+            System.err.println("❌ Error: " + e.getMessage());
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    // Validación de email
+    private boolean isValidEmail(String email) {
+        String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+        return email.matches(emailRegex);
     }
 }
 
